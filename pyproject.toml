@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "insta2table"
+version = "0.1.0"
+description = "Fetch Instagram captions (with optional OCR) and convert them to a normalized table via Gemini."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT License"}
+authors = [{name = "S. Kashyap"}]
+dependencies = [
+  "pandas>=2.0",
+  "tqdm>=4.66",
+  "tenacity>=8.2",
+  "python-dotenv>=1.0",
+  "instaloader>=4.12",
+  "requests>=2.31"
+]
+
+[project.optional-dependencies]
+ocr = ["pytesseract>=0.3.10", "Pillow>=10.0"]
+genai = ["langchain>=0.2.0", "langchain-google-genai>=2.0.0"]
+
+[project.scripts]
+insta2csv = "insta2table.cli:crawl"
+insta2table = "insta2table.cli:process"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

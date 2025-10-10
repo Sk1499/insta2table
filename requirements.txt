@@ -1,0 +1,18 @@
+# Core runtime requirements
+pandas>=2.0
+tqdm>=4.66
+tenacity>=8.2
+python-dotenv>=1.0
+instaloader>=4.12
+requests>=2.31
+
+# Optional: OCR support
+# pytesseract>=0.3.10
+# Pillow>=10.0
+
+# Optional: Gemini via LangChain
+# langchain>=0.2.0
+# langchain-google-genai>=2.0.0
+
+# Dev / tests (optional)
+# pytest>=7.0
