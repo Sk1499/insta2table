@@ -70,6 +70,7 @@ class Row:
     caption: str = ""
     image_urls: str = ""
     image_text: str = ""
+    image_count: int = 0
     error: str = ""
 
 def _login_loader():
@@ -175,6 +176,7 @@ def crawl_links(links_path: str, out_csv: str, do_ocr: bool = True, proxies: Opt
             caption = ""
             image_urls = []
             image_text = ""
+            image_count = 0
             error = ""
             post = None
             if shortcode and L:
@@ -195,6 +197,7 @@ def crawl_links(links_path: str, out_csv: str, do_ocr: bool = True, proxies: Opt
                 try:
                     caption = (post.caption or "").strip()
                     image_urls = _gather_image_urls(post)
+                    image_count = len(image_urls) if image_urls else (0 if post.is_video else 1)
                     if do_ocr:
                         image_text = _ocr_images(image_urls)
                 except Exception as e:
@@ -205,11 +208,13 @@ def crawl_links(links_path: str, out_csv: str, do_ocr: bool = True, proxies: Opt
                 caption=caption,
                 image_urls=";".join(image_urls) if image_urls else "",
                 image_text=image_text,
+                image_count=image_count,
                 error=error
             ))
             safe_sleep(0.5)
 
-    fieldnames = ["url","category","caption","image_urls","image_text","error"]
+    fieldnames = ["url","category","caption","image_urls","image_text","image_count","error"]
+
     with open(out_csv, "w", newline="", encoding="utf-8-sig") as f:
         import csv as _csv
         w = _csv.DictWriter(f, fieldnames=fieldnames)
