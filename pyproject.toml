@@ -32,3 +32,6 @@ package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+[project.urls]
+Homepage = "https://github.com/Sk1499/insta2table"
+Issues = "https://github.com/Sk1499/insta2table/issues"
