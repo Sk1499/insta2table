@@ -6,26 +6,33 @@ log = logging.getLogger("insta2table")
 
 def classify_url(url: str) -> Tuple[str, Optional[str]]:
     """
-    Classify an Instagram URL and try to extract a shortcode when applicable.
-    Returns (category, shortcode_or_none).
-    Categories: 'insta-reel', 'insta-image', 'insta-page', 'not-instagram'
+    Returns (category, shortcode_or_none)
+
+    Categories:
+      - insta-reel  -> path contains '/reel/<shortcode>'
+      - insta-image -> path contains '/p/<shortcode>' or '/tv/<shortcode>'
+      - insta-page  -> instagram host but not a specific post
+      - not-instagram -> non-instagram host
     """
     try:
         u = urlparse.urlparse(url)
         host = (u.netloc or "").lower()
         if "instagram.com" not in host:
             return "not-instagram", None
-        path = (u.path or "/").strip("/")
-        parts = path.split("/")
-        if not parts or parts[0] == "":
-            return "insta-page", None
-        if parts[0] in {"reel", "tv", "p"}:
-            shortcode = parts[1] if len(parts) > 1 else None
-            if parts[0] == "reel":
-                return "insta-reel", shortcode
-            else:
-                return "insta-image", shortcode
-        # Fallback: likely a profile/page
+
+        # split and remove empty segments
+        parts = [p for p in (u.path or "/").split("/") if p]
+
+        # search known markers anywhere in the path
+        for marker in ("reel", "p", "tv"):
+            if marker in parts:
+                idx = parts.index(marker)
+                shortcode = parts[idx + 1] if len(parts) > idx + 1 else None
+                if marker == "reel":
+                    return "insta-reel", shortcode
+                else:
+                    return "insta-image", shortcode
+
         return "insta-page", None
     except Exception:
         return "not-instagram", None
