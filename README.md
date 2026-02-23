@@ -50,12 +50,3 @@ insta2table --in output.csv --out result.csv
 - Instagram scraping without login can trigger 403s. Supplying IG credentials helps.
 - Gemini formatting expects a single-row Markdown table per input.
 
-
-## Publishing
-
-We use **trusted publishing** from GitHub to PyPI (no API token needed).
-
-1. Create the project on PyPI (only first time) and enable **'Manage publishing'** with GitHub OIDC for your repo.
-2. In GitHub: create a new Release with a tag like `v0.1.0`.
-3. The **Publish to PyPI** workflow will build and upload the release automatically.
-4. Alternatively (manual): `make build` then `twine upload dist/*` (requires a PyPI token).
